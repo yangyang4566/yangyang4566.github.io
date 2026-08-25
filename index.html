@@ -1,199 +1,100 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="renderer" content="webkit">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>杨潼雨 · INFINITE ∞ | 个人主页与在线简历</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>杨潼雨 - 个人简历</title>
+    
+    <!-- 修复：替换为国内可稳定访问的 CDN 源 -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/tailwindcss/3.4.0/cdn.min.js"></script>
+    <!-- 修复：移除会导致国内加载超时的 Google 字体，使用系统默认字体保证页面顺利渲染 -->
+    
     <style>
         :root {
-            --bg-color: #FAFAFC;
-            --card-bg: rgba(255, 255, 255, 0.92);
-            --card-bg-solid: #FFFFFF;
-            --card-border: rgba(228, 228, 231, 0.8);
+            --ng-color: #40404c;
+            --card-bg: rgb(255, 255, 255, 0.92);
+            --card-border: rgba(238, 238, 239, 0.8);
             --text-black: #000000;
-            --text-main: #18181B;
-            --text-muted: #71717A;
-            --accent-blue: #2563EB;
-            --accent-blue-light: #EFF6FF;
-            --accent-orange: #EA580C;
-            --wave-stroke: rgba(24, 24, 27, 0.06);
-            --circle-stroke: #E4E4E7;
-            --circle-stroke-mid: #CBD5E1;
-            --radius-md: 16px;
+            --text-main: #1e1e1e;
+            --text-med: #57125e;
+            --accent-blue: #2563eb;
+            --accent-blue-light: #eff6ff;
+            --accent-orange: #ea580c;
+            --naver-hover: rgba(134, 134, 27, 0.06);
+            --circle-shadow: #4a4a4f;
+            --radius-md: 14px;
             --radius-lg: 24px;
-            --shadow-float: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+            --shadow-float: 0 2px 6px -1px rgba(0, 0, 0, 0.08);
             --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
-            --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-smooth: 0.1s cubic-bezier(0.4, 1, 0.75, 1);
         }
-
         [data-theme="dark"] {
-            --bg-color: #090D16;
-            --card-bg: rgba(19, 27, 46, 0.9);
-            --card-bg-solid: #131B2E;
-            --card-border: #1E293B;
-            --text-black: #FFFFFF;
-            --text-main: #F1F5F9;
-            --text-muted: #94A3B8;
-            --accent-blue: #3B82F6;
-            --accent-blue-light: rgba(59, 130, 246, 0.15);
-            --accent-orange: #F97316;
-            --wave-stroke: rgba(255, 255, 255, 0.06);
-            --circle-stroke: #1E293B;
-            --circle-stroke-mid: #334155;
-            --shadow-float: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
-            --shadow-subtle: 0 4px 25px -2px rgba(0, 0, 0, 0.3);
+            --ng-color: #e5e5e5;
+            --card-bg: rgba(30, 30, 30, 0.95);
+            --card-border: rgba(60, 60, 60, 0.8);
+            --text-black: #ffffff;
+            --text-main: #e5e5e5;
+            --text-med: #a3a3a3;
+            --accent-blue-light: #1e3a8a;
+            --circle-shadow: #e5e5e5;
         }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html {
-            font-size: 16px;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-color);
-            line-height: 1.6;
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            background-color: var(--accent-blue-light);
             min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
-            transition: background-color var(--transition-smooth), color var(--transition-smooth);
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-
-        /* 磁吸指针 */
-        .pointer {
-            --width: 40px;
-            --height: 40px;
-            position: fixed;
-            top: calc(var(--height) / -2);
-            left: calc(var(--width) / -2);
-            width: var(--width);
-            height: var(--height);
-            transition: width 0.22s ease-out, height 0.22s ease-out, transform 0.08s linear;
-            pointer-events: none;
-            z-index: 9999;
-            display: none;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .pointer { display: block; }
-        }
-
-        .pointer div {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            border-width: 2px;
-            border-color: var(--text-black);
-            transition: border-color var(--transition-smooth);
-        }
-
-        .pointer div:nth-child(1) { top: 0; left: 0; border-top-style: solid; border-left-style: solid; border-radius: 2px 0 0 0; }
-        .pointer div:nth-child(2) { top: 0; right: 0; border-top-style: solid; border-right-style: solid; border-radius: 0 2px 0 0; }
-        .pointer div:nth-child(3) { bottom: 0; left: 0; border-bottom-style: solid; border-left-style: solid; border-radius: 0 0 0 2px; }
-        .pointer div:nth-child(4) { bottom: 0; right: 0; border-bottom-style: solid; border-right-style: solid; border-radius: 0 0 2px 0; }
-
-        /* 波浪背景 */
-        a-waves {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        a-waves svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
-        a-waves svg path {
-            fill: none;
-            stroke: var(--wave-stroke);
-            stroke-width: 1px;
-            transition: stroke var(--transition-smooth);
-        }
-
-        .right-sticky-bar {
-            position: fixed;
-            right: 0;
-            top: 40%;
-            transform: translateY(-50%);
-            background: #000000;
-            color: #FFFFFF;
-            padding: 12px 6px;
-            border-radius: 8px 0 0 8px;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: 6px;
-            z-index: 900;
-            box-shadow: -4px 10px 30px rgba(0, 0, 0, 0.15);
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-main);
         }
-
-        @media (max-width: 767px) {
-            .right-sticky-bar { display: none; }
-        }
-
-        .sticky-sparkle {
-            color: var(--accent-blue);
-            width: 14px;
-            height: 14px;
-        }
-
-        .sticky-text {
-            writing-mode: vertical-rl;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: #E4E4E7;
-        }
-
-        .app-container {
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-float), var(--shadow-subtle);
             width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 16px 12px 60px;
-            position: relative;
-            z-index: 1;
+            max-width: 600px;
+            padding: 40px;
+            transition: all var(--transition-smooth);
         }
+        .title { font-size: 2rem; font-weight: 700; color: var(--text-black); margin-bottom: 8px; }
+        .subtitle { font-size: 1.1rem; color: var(--text-med); margin-bottom: 24px; }
+        .section-title { font-size: 1.2rem; font-weight: 600; color: var(--accent-blue); margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid var(--card-border); padding-bottom: 6px;}
+        .item { margin-bottom: 16px; }
+        .item h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+        .item p { font-size: 0.95rem; color: var(--text-med); line-height: 1.5; }
+        .tag { display: inline-block; background-color: var(--accent-blue-light); color: var(--accent-blue); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-right: 6px; margin-top: 6px;}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="title">杨潼雨</h1>
+        <p class="subtitle">前端开发 / UI 设计 / 创意工作者</p>
 
-        @media (min-width: 768px) {
-            .app-container {
-                padding: 40px 24px 100px;
-            }
-        }
+        <div class="section-title">个人简介</div>
+        <div class="item">
+            <p>热爱技术与设计，致力于创造美观且实用的产品。具备良好的自学能力和团队协作精神，乐于接受新的挑战。</p>
+        </div>
 
-        .top-brand-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        <div class="section-title">技能特长</div>
+        <div class="item">
+            <p>熟练掌握 HTML5, CSS3, JavaScript, TailwindCSS 等前端技术。熟悉 Figma, Photoshop 等设计工具。</p>
+            <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">UI设计</span>
+        </div>
 
-        @media (max-width: 480px) {
-            .top-brand-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
+        <div class="section-title">教育背景</div>
+        <div class="item">
+            <h3>某某大学 - 计算机科学与技术 (本科)</h3>
+            <p>2020 - 2024</p>
+        </div>
 
-        .brand-logo {
-            font-size: 1.05rem;
-            fo
+        <div class="section-title">联系方式</div>
+        <div class="item">
+            <p>邮箱：example@email.com</p>
+            <p>微信：yang_tongyu</p>
+        </div>
+    </div>
+</body>
+</html>
